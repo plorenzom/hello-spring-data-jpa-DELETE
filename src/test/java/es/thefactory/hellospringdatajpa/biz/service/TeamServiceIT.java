@@ -208,8 +208,7 @@ class TeamServiceIT {
             .hasRootCauseInstanceOf(ConstraintViolationException.class);
 
         TeamEntity actualTeamEntity = teamRepository.findById(teamId).orElseThrow();
-        TeamEntity expectedTeamEntity =
-            TeamEntityBuilder.aTeamEntity().withTeamId(teamId).withName(existingTeamEntity.getName()).build();
+        TeamEntity expectedTeamEntity = existingTeamEntity;
 
         assertThat(actualTeamEntity).usingRecursiveComparison().isEqualTo(expectedTeamEntity);
     }
